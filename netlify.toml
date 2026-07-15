@@ -1,0 +1,13 @@
+# Netlify build configuration for the Winning Goal Boxes app.
+# Connect this repo to Netlify and these settings are picked up automatically.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# The app is a single-page app that also uses hash routes (#player / #board).
+# This SPA fallback makes any deep path serve index.html instead of 404ing.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
